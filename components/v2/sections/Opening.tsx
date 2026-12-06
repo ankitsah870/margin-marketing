@@ -55,21 +55,22 @@ export function Hero() {
           <p className="hero-rise text-[0.75rem] font-medium uppercase tracking-[0.14em] text-white/85">
             Visual feedback for digital work
           </p>
-          {/* A small review indicator, like the one Margin shows during a review. */}
-          <p className="hero-rise hidden items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/90 ring-1 ring-white/20 backdrop-blur [--d:900ms] sm:flex">
-            <span aria-hidden className="size-1.5 rounded-full bg-[#4ade80]" /> Review in progress · 3 comments
-          </p>
+          {/* A small review indicator, like the one Margin shows during a review, with the note stacked under it so they never overlap. */}
+          <div className="hidden flex-col items-end gap-3 sm:flex">
+            <p className="hero-rise flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/90 ring-1 ring-white/20 backdrop-blur [--d:900ms]">
+              <span aria-hidden className="size-1.5 rounded-full bg-[#4ade80]" /> Review in progress · 3 comments
+            </p>
+            {/* A pinned note, as a client would leave it. */}
+            <div aria-hidden className={`${tile} hidden w-60 animate-note-in p-3.5 [animation-delay:1500ms] lg:block`}>
+              <p className="flex items-center gap-2 text-xs text-ink-faint">
+                <PinMark n={1} size="sm" /> Dana · Client
+              </p>
+              <p className="mt-2 text-sm text-ink">Can this headline sit one line higher?</p>
+            </div>
+          </div>
         </div>
 
         <div className="relative">
-          {/* A pinned note, as a client would leave it. */}
-          <div aria-hidden className={`${tile} absolute -top-24 right-0 hidden w-60 animate-note-in p-3.5 [animation-delay:1500ms] lg:block`}>
-            <p className="flex items-center gap-2 text-xs text-ink-faint">
-              <PinMark n={1} size="sm" /> Dana · Client
-            </p>
-            <p className="mt-2 text-sm text-ink">Can this headline sit one line higher?</p>
-          </div>
-
           <HeroTitle />
           <div className="hero-rise mt-10 grid gap-8 [--d:700ms] lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-xl">

@@ -70,12 +70,12 @@ export function Collaboration() {
         </p>
       </div>
 
-      <div className="mt-14 grid border-y border-rule md:grid-cols-2">
-        <figure className="py-8 md:py-12 md:pr-12">
+      <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2">
+        <figure className="bg-[#f2f2f2] p-6 sm:p-10 md:p-12">
           <figcaption className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-faint">Your team</figcaption>
           <Comment data={teamThread} className="mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
         </figure>
-        <figure className="border-t border-rule py-8 md:border-l md:border-t-0 md:py-12 md:pl-12">
+        <figure className="bg-[#f2f2f2] p-6 sm:p-10 md:p-12">
           <figcaption className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-faint">Your client</figcaption>
           <Comment data={clientThread} className="mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
         </figure>
