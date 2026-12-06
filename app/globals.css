@@ -266,21 +266,6 @@ main {
   }
 }
 
-/* v2 "Close it." demo: the card slides from In progress into Done when the section reveals. */
-@layer components {
-  .reveal-armed .move-done {
-    transform: translateX(calc(-100% - 0.5rem));
-    opacity: 0.5;
-    transition:
-      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s,
-      opacity 0.6s ease 0.7s;
-  }
-  .reveal-in .move-done {
-    transform: none;
-    opacity: 1;
-  }
-}
-
 /* v2 How it works: the track line fills from the left as the section reveals. */
 @layer components {
   .reveal-armed .track-fill {

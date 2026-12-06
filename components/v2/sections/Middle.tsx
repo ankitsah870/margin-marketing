@@ -73,11 +73,11 @@ export function Collaboration() {
       <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2">
         <figure className="bg-[#f2f2f2] p-6 sm:p-10 md:p-12">
           <figcaption className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-faint">Your team</figcaption>
-          <Comment data={teamThread} className="mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
+          <Comment data={teamThread} className="slide-l mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
         </figure>
         <figure className="bg-[#f2f2f2] p-6 sm:p-10 md:p-12">
           <figcaption className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-faint">Your client</figcaption>
-          <Comment data={clientThread} className="mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
+          <Comment data={clientThread} className="slide-r mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
         </figure>
       </div>
     </Band>
@@ -110,7 +110,7 @@ export function ReviewBoardDemo() {
         </p>
       </div>
 
-      <figure aria-label="Example Review Board with four status columns" className="mt-14 rounded-[28px] bg-[#f2f2f2] p-3 sm:p-5">
+      <figure aria-label="Example Review Board with four status columns" className="grow-in mt-14 rounded-[28px] bg-[#f2f2f2] p-3 sm:p-5">
         <div aria-hidden className="flex flex-wrap items-center gap-2 px-1 pb-4 text-xs">
           <span className="flex min-w-48 flex-1 items-center rounded-full bg-white px-4 py-2 text-ink-faint ring-1 ring-black/5 sm:max-w-xs">
             Search comments
@@ -130,7 +130,7 @@ export function ReviewBoardDemo() {
                 </p>
                 <ul className="stagger mt-3 space-y-2">
                   {inCol.map((c) => (
-                    <li key={c.n} className={`${tile} p-3.5`}>
+                    <li key={c.n} className={`${tile} p-3.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(17,17,17,0.25)]`}>
                       <p className="flex items-start gap-2.5 text-sm text-ink">
                         <PinMark n={c.n} tone={col === "Done" ? "done" : "shared"} size="sm" className="mt-px" />
                         {c.title}

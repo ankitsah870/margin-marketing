@@ -190,7 +190,7 @@ export function Faq() {
           <Display id="faq-title" lead="Good to know" rest="before your next review." className="mt-5 max-w-[11ch]" />
         </div>
         {/* Native <details>: keyboard accessible, and every answer is in the HTML for search engines. */}
-        <div className="border-b border-rule">
+        <div className="stagger border-b border-rule">
           {faqs.map((f) => (
             <details key={f.q} className="group border-t border-rule">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
