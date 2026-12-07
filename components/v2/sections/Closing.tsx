@@ -58,8 +58,8 @@ const principles = [
 /** Heading on the left, numbered principles on the right: a list, not a box. */
 export function Trust() {
   return (
-    <Band id="trust" labelledBy="trust-title" className="!pt-0">
-      <div className="grid gap-12 border-t border-rule pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <Band id="trust" labelledBy="trust-title">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <Label>Built around context and control</Label>
           <Display id="trust-title" lead="Your feedback stays" rest="where it belongs." className="mt-5 max-w-[14ch]" />
@@ -183,7 +183,7 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
 
 export function Faq() {
   return (
-    <Band id="faq" labelledBy="faq-title" className="!pt-0">
+    <Band id="faq" labelledBy="faq-title">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <Label>Questions</Label>

@@ -35,7 +35,7 @@ function Avatar({ person }: { person: Person }) {
   );
 }
 
-function Byline({ person }: { person: Person }) {
+export function Byline({ person }: { person: Person }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <Avatar person={person} />

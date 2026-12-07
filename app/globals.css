@@ -266,13 +266,8 @@ main {
   }
 }
 
-/* v2 How it works: the track line fills from the left as the section reveals. */
-@layer components {
-  .reveal-armed .track-fill {
-    transform: scaleX(0);
-    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
-  }
-  .reveal-in .track-fill {
-    transform: none;
-  }
+/* Better together switch (Collaboration.tsx): the next option fills from the left, leading edge kept round. */
+@keyframes fill-reveal {
+  from { clip-path: inset(0 100% 0 0 round 9999px); }
+  to { clip-path: inset(0 0 0 0 round 9999px); }
 }

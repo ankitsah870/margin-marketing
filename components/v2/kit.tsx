@@ -37,7 +37,7 @@ export const shots = {
 /** Page band with generous vertical rhythm; reveals on scroll like the main site. */
 export function Band({ children, id, labelledBy, className = "" }: { children: ReactNode; id?: string; labelledBy?: string; className?: string }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`mx-auto max-w-[90rem] scroll-mt-6 px-5 py-24 sm:px-10 sm:py-32 lg:px-16 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`mx-auto max-w-[90rem] scroll-mt-6 px-5 py-16 sm:px-10 sm:py-24 lg:px-16 lg:py-28 ${className}`}>
       <Reveal>{children}</Reveal>
     </section>
   );

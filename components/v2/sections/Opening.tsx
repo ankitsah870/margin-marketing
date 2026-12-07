@@ -102,14 +102,15 @@ export function Hero() {
 export function WhyMargin() {
   return (
     <Band labelledBy="why-title">
-      <div className="grid gap-10 lg:grid-cols-[1fr_2.6fr_1fr]">
-        <Label>Why Margin</Label>
+      {/* Two columns of equal height: the image stretches to the text, so the section has no downward slope. */}
+      <div className="grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
         <div>
+          <Label>Why Margin</Label>
           <h2 id="why-title" className="sr-only">
             Why clients’ feedback goes missing
           </h2>
           <ScrubText
-            className="text-[clamp(1.75rem,1.35rem+1.5vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink"
+            className="mt-6 text-[clamp(1.75rem,1.35rem+1.5vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink"
             lead="Clients don’t give bad feedback. They give it in the wrong place."
             rest="Margin keeps every comment on the work it’s about."
           />
@@ -118,11 +119,13 @@ export function WhyMargin() {
             work it’s about, so teams can understand what needs to change and move forward with clarity.
           </p>
         </div>
-        <figure className="hidden lg:block">
-          <Abstract art="blur" sizes="20vw" className="aspect-[4/5] !rounded-2xl">
-            <PinMark n={3} className="absolute left-[38%] top-[42%] animate-pin-drop [animation-delay:400ms]" />
+        <figure className="min-h-80">
+          <Abstract art="blur" sizes="(min-width: 1024px) 30vw, 100vw" className="h-full min-h-80 !rounded-2xl">
+            <PinMark n={3} className="absolute left-[38%] top-[40%] animate-pin-drop [animation-delay:400ms]" />
+            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-xs text-ink-soft backdrop-blur">
+              One comment, pinned where it belongs.
+            </figcaption>
           </Abstract>
-          <figcaption className="mt-3 text-sm text-ink-faint">One comment, pinned where it belongs.</figcaption>
         </figure>
       </div>
     </Band>
@@ -166,7 +169,7 @@ const types: { slug: string; name: string; body: string; preview: ReactNode }[] 
 
 export function ReviewTypes() {
   return (
-    <Band id="review-types" labelledBy="types-title" className="!pt-0">
+    <Band id="review-types" labelledBy="types-title">
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <Label>What you can review</Label>

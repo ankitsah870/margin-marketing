@@ -1,8 +1,8 @@
 import { CheckIcon } from "../../icons";
-import { Comment, type CommentData } from "../../pins/Comment";
 import { PinMark } from "../../pins/Pin";
 import { StatusChip, type Status } from "../../pins/StatusChip";
 import { Band, Display, Label, type } from "../kit";
+import { CollabSwitch } from "./Collaboration";
 import { tile } from "./Opening";
 
 /* ---------- 06 How it works ---------- */
@@ -26,9 +26,8 @@ export function HowItWorks() {
           Three steps, whether the work is a website, an app screen, an image or a PDF.
         </p>
       </div>
-      {/* Same closed hairline box as Features; a blue progress line fills along its top edge on scroll. */}
+      {/* Same closed hairline box as Features. */}
       <ol className="stagger relative mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-3">
-        <span aria-hidden className="track-fill absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-electric" />
         {steps.map((s, i) => (
           <li key={s.title} className="flex flex-col bg-[#fafafa] p-8 sm:p-10">
             <PinMark n={i + 1} size="lg" tone={s.status === "Done" ? "done" : "shared"} />
@@ -47,39 +46,18 @@ export function HowItWorks() {
 
 /* ---------- 07 Collaboration and visibility ---------- */
 
-const teamThread: CommentData = {
-  n: 5,
-  author: { name: "Dana Okafor", side: "Client" },
-  body: "Make the Growth plan the one that stands out.",
-  replies: [
-    { author: { name: "Lee Park", side: "Team" }, body: "Use the brand blue, not the sale red.", internal: true },
-    { author: { name: "Sam Ortiz", side: "Team" }, body: "On it. New version this afternoon." },
-  ],
-};
-// The client's view of the same thread: shared replies only, never internal notes.
-const clientThread: CommentData = { ...teamThread, replies: teamThread.replies!.filter((r) => !r.internal) };
-
 export function Collaboration() {
   return (
-    <Band id="collaboration" labelledBy="collab-title" className="!pt-0">
-      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <Label>Better together</Label>
-        <Display id="collab-title" lead="One conversation for your team." rest="The right view for your client." stack className="mt-5" />
-        <p className="mt-6 max-w-xl text-[1.0625rem] text-ink-soft">
-          Your team talks privately. Your client sees only what you share.
-        </p>
-      </div>
-
-      <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2">
-        <figure className="bg-[#f2f2f2] p-6 sm:p-10 md:p-12">
-          <figcaption className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-faint">Your team</figcaption>
-          <Comment data={teamThread} className="slide-l mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
-        </figure>
-        <figure className="bg-[#f2f2f2] p-6 sm:p-10 md:p-12">
-          <figcaption className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-faint">Your client</figcaption>
-          <Comment data={clientThread} className="slide-r mt-6 shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)]" />
-        </figure>
-      </div>
+    <Band id="collaboration" labelledBy="collab-title">
+      <CollabSwitch
+        intro={
+          <>
+            <Label>Better together</Label>
+            <Display id="collab-title" lead="One conversation for your team." rest="The right view for your client." stack className="mt-5" />
+            <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Your team talks privately. Your client sees only what you share.</p>
+          </>
+        }
+      />
     </Band>
   );
 }
@@ -100,7 +78,7 @@ const columns: Status[] = ["To do", "In progress", "In review", "Done"];
 
 export function ReviewBoardDemo() {
   return (
-    <Band id="review-board" labelledBy="board-title" className="!pt-0">
+    <Band id="review-board" labelledBy="board-title">
       <Label>One place to move work forward</Label>
       <div className="mt-6">
         <Display id="board-title" lead="Every comment." rest="One clear overview." />
