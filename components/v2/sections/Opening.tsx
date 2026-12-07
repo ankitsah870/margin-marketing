@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowUpRightIcon, BoardIcon, CheckIcon, ChromeIcon, LockIcon, ReplyIcon } from "../../icons";
+import { ArrowUpRightIcon, BoardIcon, CheckIcon, ChromeIcon, LockIcon, ReplyIcon, PinIcon } from "../../icons";
 import { PinMark } from "../../pins/Pin";
 import { ScrubText } from "../../ScrubText";
 import { ActionLink, maskWords } from "../../ui";
@@ -134,36 +134,31 @@ export function WhyMargin() {
 
 /* ---------- 04 Review types ---------- */
 
-const types: { slug: string; name: string; body: string; preview: ReactNode }[] = [
+const types: { slug: string; name: string; body: string }[] = [
   {
     slug: "websites",
     name: "Websites",
     body: "Review live websites with the Margin Chrome extension. Pin comments directly to page elements and keep feedback connected to the actual experience.",
-    preview: <><ChromeIcon size={13} /> Live page · Extension</>,
   },
   {
     slug: "web-apps",
     name: "Web apps",
     body: "Review web apps and dashboards screen by screen. Capture feedback on the interface and keep product discussions organised.",
-    preview: <>Screen by screen</>,
   },
   {
     slug: "mobile-apps",
     name: "Mobile apps",
     body: "Collect visual feedback on mobile app screens, point to the exact areas that need work and keep every app conversation in one place.",
-    preview: <>Per app screen</>,
   },
   {
     slug: "images",
     name: "Images",
     body: "Upload an image and let reviewers pin comments to the exact area they mean.",
-    preview: <>Pin · Zoom · Pan</>,
   },
   {
     slug: "pdfs",
     name: "PDFs",
     body: "Comment on specific areas and pages. Keep document feedback organised and easy to follow.",
-    preview: <>Page-specific comments</>,
   },
 ];
 
@@ -191,13 +186,6 @@ export function ReviewTypes() {
                 <h3 className={`${type.rowTitle} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-focus-visible:translate-x-2`}>
                   {t.name}
                 </h3>
-                {/* Hover or keyboard focus reveals a small tag about how this kind of work is reviewed. */}
-                <span
-                  aria-hidden
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-blue-soft px-2.5 py-1 text-xs font-medium text-electric opacity-100 transition-[opacity,transform] duration-300 sm:-translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100"
-                >
-                  {t.preview}
-                </span>
               </span>
               <p className="max-w-md text-base text-ink-soft">{t.body}</p>
               <ArrowUpRightIcon
@@ -216,9 +204,8 @@ export function ReviewTypes() {
 
 /* ---------- 05 Features ---------- */
 
-const pinGlyph = <span className="size-3.5 rounded-[50%_50%_50%_0] bg-current" />;
 const features: { title: string; body: string; icon: ReactNode }[] = [
-  { title: "Pinned comments", body: "Click the exact spot. A numbered pin keeps the note there.", icon: pinGlyph },
+  { title: "Pinned comments", body: "Click the exact spot. A numbered pin keeps the note there.", icon: <PinIcon size={17} /> },
   { title: "One thread per pin", body: "Replies stay with the spot they are about.", icon: <ReplyIcon size={17} /> },
   { title: "Internal notes", body: "Your team talks privately. The client never sees it.", icon: <LockIcon size={16} /> },
   { title: "Review Board", body: "Every comment moves from To do to Done.", icon: <BoardIcon size={17} /> },

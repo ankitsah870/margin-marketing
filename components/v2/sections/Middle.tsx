@@ -8,12 +8,14 @@ import { tile } from "./Opening";
 /* ---------- 06 How it works ---------- */
 
 const steps: { title: string; body: string; status: Status }[] = [
-  { title: "Pin it.", body: "Your client clicks the exact spot and says what should change.", status: "To do" },
-  { title: "Talk it through.", body: "Reply in the thread. Keep team-only notes private.", status: "In progress" },
-  { title: "Close it.", body: "Move it across the board until it is done.", status: "Done" },
+  { title: "Pin it.", body: "Your client clicks the exact spot and says what should change. A numbered pin keeps the note right there.", status: "To do" },
+  { title: "Talk it through.", body: "Reply in the thread, so the context stays with the pin. Keep team-only notes private from your client.", status: "In progress" },
+  { title: "Close it.", body: "Move it across the Review Board until it is done. Activity history shows who changed what, and when.", status: "Done" },
 ];
 
-/** The steps as Margin's own pins on a track that fills as the section scrolls in; each ends on its board status. */
+const dot: Partial<Record<Status, string>> = { "To do": "bg-ink/25", "In progress": "bg-electric", Done: "bg-[#177a52]" };
+
+/** Three steps in order; each ends on its board status. */
 export function HowItWorks() {
   return (
     <Band id="how-it-works" labelledBy="how-title">
@@ -28,15 +30,20 @@ export function HowItWorks() {
       </div>
       {/* Same closed hairline box as Features. */}
       <ol className="stagger relative mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-3">
-        {steps.map((s, i) => (
-          <li key={s.title} className="flex flex-col bg-[#fafafa] p-8 sm:p-10">
-            <PinMark n={i + 1} size="lg" tone={s.status === "Done" ? "done" : "shared"} />
-            <h3 className={`mt-8 ${type.rowTitle}`}>{s.title}</h3>
-            <p className="mt-3 max-w-xs text-base text-ink-soft">{s.body}</p>
-            <p className="mt-auto pt-8">
-              <span className="sr-only">Status after this step: </span>
-              <StatusChip status={s.status} />
+        {steps.map((s) => (
+          <li key={s.title} className="flex flex-col bg-white p-8 sm:p-10">
+            {/* Status in the top-right corner; title and text rest on the bottom, with open space between. */}
+            <p className="self-end">
+              <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1.5 text-xs font-medium text-ink-soft">
+                <span aria-hidden className={`size-2 rounded-full ${dot[s.status]}`} />
+                <span className="sr-only">Status after this step: </span>
+                {s.status}
+              </span>
             </p>
+            <div className="mt-auto pt-20">
+              <h3 className={type.rowTitle}>{s.title}</h3>
+              <p className="mt-3 max-w-[19rem] text-pretty text-base text-ink-soft">{s.body}</p>
+            </div>
           </li>
         ))}
       </ol>
