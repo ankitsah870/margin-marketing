@@ -88,7 +88,7 @@ function ReviewWindow({ view }: { view: View }) {
  * Two columns: the section intro on the left; on the right the switch above one review window.
  * While in view it swaps every few seconds; the option it will swap to fills with soft grey until it does.
  * That fill's own CSS animation ends the wait (onAnimationEnd), so what you see and the switch never drift apart.
- * Hover pauses; a click picks a view and restarts the wait. No auto-swap with reduced motion.
+ * A mouse hover (not a tap) pauses and hides the fill, so a paused wait never looks stuck. A click picks a view and restarts the wait. No auto-swap with reduced motion.
  */
 export function CollabSwitch({ intro }: { intro: ReactNode }) {
   const [view, setView] = useState<View>("team");
@@ -112,12 +112,13 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
     setCycle((c) => c + 1); // restart the wait
   };
   const upcoming: View = view === "team" ? "client" : "team";
+  const running = inView && !hovered;
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-20">
       {/* Top-aligned: pt centres the label on the switch row, so both columns start on one line. */}
       <div className="lg:pt-4">{intro}</div>
-      <div ref={ref} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      <div ref={ref} onPointerEnter={(e) => setHovered(e.pointerType === "mouse")} onPointerLeave={() => setHovered(false)}>
         <fieldset className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <legend className="sr-only">See the thread as</legend>
           <div className="relative grid grid-cols-2 overflow-hidden rounded-full bg-white p-1 shadow-[0_6px_16px_-10px_rgba(17,17,17,0.35)] ring-1 ring-black/5">
@@ -126,9 +127,9 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
                 key={cycle}
                 aria-hidden
                 onAnimationEnd={() => show(upcoming)}
-                className={`absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full bg-ink/[0.08] ${upcoming === "client" ? "left-1/2" : "left-1"}`}
+                className={`absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full bg-ink/[0.08] transition-opacity duration-300 ${running ? "" : "opacity-0"} ${upcoming === "client" ? "left-1/2" : "left-1"}`}
                 // Revealed with a rounded clip, not scaled, so its leading edge stays round.
-                style={{ animation: `fill-reveal ${CYCLE_MS}ms linear forwards ${inView && !hovered ? "running" : "paused"}` }}
+                style={{ animation: `fill-reveal ${CYCLE_MS}ms linear forwards ${running ? "running" : "paused"}` }}
               />
             )}
             {/* The dark pill: one element that slides under whichever option is chosen. */}
