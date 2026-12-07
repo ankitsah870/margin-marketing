@@ -45,7 +45,7 @@ function HeroTitle() {
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="mx-auto max-w-[90rem] px-3 sm:px-5">
+    <section aria-labelledby="hero-title" className="mx-auto max-w-[90rem] px-4 sm:px-6">
       {/* Navy underneath, so the hero still reads if the artwork fails to load. */}
       <div className="relative flex min-h-[max(34rem,calc(100svh-6.5rem))] flex-col justify-between overflow-hidden rounded-[28px] bg-navy p-6 sm:p-10 lg:p-14">
         <Image src={art.ribbons.src} alt="" fill priority sizes="100vw" className="hero-settle object-cover" />
@@ -56,12 +56,12 @@ export function Hero() {
             Visual feedback for digital work
           </p>
           {/* A small review indicator, like the one Margin shows during a review, with the note stacked under it so they never overlap. */}
-          <div className="hidden flex-col items-end gap-3 sm:flex">
-            <p className="hero-rise flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/90 ring-1 ring-white/20 backdrop-blur [--d:900ms]">
-              <span aria-hidden className="size-1.5 rounded-full bg-[#4ade80]" /> Review in progress · 3 comments
+          <div className="hidden flex-col items-end gap-4 sm:flex">
+            <p className="hero-rise flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs text-white/90 ring-1 ring-white/20 backdrop-blur [--d:900ms]">
+              <span aria-hidden className="size-2 rounded-full bg-[#4ade80]" /> Review in progress · 3 comments
             </p>
             {/* A pinned note, as a client would leave it. */}
-            <div aria-hidden className={`${tile} hidden w-60 animate-note-in p-3.5 [animation-delay:1500ms] lg:block`}>
+            <div aria-hidden className={`${tile} hidden w-60 animate-note-in p-4 [animation-delay:1500ms] lg:block`}>
               <p className="flex items-center gap-2 text-xs text-ink-faint">
                 <PinMark n={1} size="sm" /> Dana · Client
               </p>
@@ -78,7 +78,7 @@ export function Hero() {
                 Review websites, web apps, mobile apps, images and PDFs. Pin feedback to the exact spot, talk it through and
                 keep every decision connected to the work.
               </p>
-              <p className="mt-3 text-sm text-white/65">
+              <p className="mt-4 text-sm text-white/65">
                 Your client clicks the spot they mean. You see what to change, talk it through and close it when it’s done.
               </p>
             </div>
@@ -122,7 +122,7 @@ export function WhyMargin() {
         <figure className="min-h-80">
           <Abstract art="blur" sizes="(min-width: 1024px) 30vw, 100vw" className="h-full min-h-80 !rounded-2xl">
             <PinMark n={3} className="absolute left-[38%] top-[40%] animate-pin-drop [animation-delay:400ms]" />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-xs text-ink-soft backdrop-blur">
+            <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-2 text-xs text-ink-soft backdrop-blur">
               One comment, pinned where it belongs.
             </figcaption>
           </Abstract>
@@ -168,7 +168,7 @@ export function ReviewTypes() {
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <Label>What you can review</Label>
-          <Display id="types-title" lead="One way to review" rest="everything you make." className="mt-5 max-w-[18ch]" />
+          <Display id="types-title" lead="One way to review" rest="everything you make." className="mt-6 max-w-[18ch]" />
         </div>
         <p className="max-w-sm text-[1.0625rem] text-ink-soft lg:justify-self-end">
           From live websites to individual design files, bring every visual review into one consistent workflow.
@@ -179,7 +179,7 @@ export function ReviewTypes() {
           <li key={t.slug} className="border-t border-rule">
             <Link
               href={`/v2/product#${t.slug}`}
-              className="group grid items-baseline gap-x-6 gap-y-2 py-7 sm:grid-cols-[4rem_1fr_1.4fr_auto] sm:py-9"
+              className="group grid items-baseline gap-x-6 gap-y-2 py-8 sm:grid-cols-[4rem_1fr_1.4fr_auto] sm:py-10"
             >
               <span className="tnum text-sm text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
               <span>
@@ -220,7 +220,7 @@ export function Features() {
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <Label>Features</Label>
-          <Display id="features-title" lead="Everything a review needs." rest="Nothing it doesn’t." stack className="mt-5" />
+          <Display id="features-title" lead="Everything a review needs." rest="Nothing it doesn’t." stack className="mt-6" />
         </div>
         <div className="lg:justify-self-end">
           <SecondaryLink href="/v2#how-it-works">See how a review runs</SecondaryLink>
@@ -230,7 +230,7 @@ export function Features() {
       <ul className="stagger mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f) => (
           <li key={f.title} className="bg-[#fafafa] p-8 sm:p-10">
-            <span aria-hidden className="grid size-11 place-items-center rounded-full bg-blue-soft text-electric">
+            <span aria-hidden className="grid size-12 place-items-center rounded-full bg-blue-soft text-electric">
               {f.icon}
             </span>
             <h3 className={`mt-6 ${type.title}`}>{f.title}</h3>

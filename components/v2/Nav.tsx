@@ -15,10 +15,10 @@ const cta =
 
 export function V2Nav() {
   return (
-    <header className="relative z-40 mx-auto flex max-w-[90rem] items-center justify-between gap-6 px-5 py-5 sm:px-10 lg:px-16">
+    <header className="relative z-40 mx-auto flex max-w-[90rem] items-center justify-between gap-6 px-6 py-6 sm:px-10 lg:px-16">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
       >
         Skip to content
       </a>
@@ -26,7 +26,7 @@ export function V2Nav() {
         <Wordmark />
       </Link>
 
-      <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
+      <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
         {v2Sections.map((l) => (
           <Link
             key={l.href}
@@ -38,7 +38,7 @@ export function V2Nav() {
         ))}
       </nav>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <Link href="/v2/early-access" className={cta}>
           Early access
         </Link>
@@ -53,7 +53,7 @@ export function V2Nav() {
             className="absolute right-0 top-12 w-56 rounded-2xl bg-white p-2 shadow-[0_24px_60px_-20px_rgba(17,17,17,0.35)] ring-1 ring-black/5"
           >
             {v2Sections.map((l) => (
-              <Link key={l.href} href={l.href} className="block rounded-xl px-4 py-3 text-[0.9375rem] text-ink hover:bg-card">
+              <Link key={l.href} href={l.href} className="flex h-12 items-center rounded-xl px-4 text-[0.9375rem] text-ink hover:bg-card">
                 {l.label}
               </Link>
             ))}

@@ -5,7 +5,7 @@ import { Abstract, Band, Display, Label, SecondaryLink } from "./kit";
 export function Closing() {
   return (
     <Band labelledBy="closing-title" className="!py-10">
-      <Abstract art="streaks" sizes="100vw" className="flex min-h-[34rem] flex-col justify-between p-7 sm:p-12 lg:p-16">
+      <Abstract art="streaks" sizes="100vw" className="flex min-h-[34rem] flex-col justify-between p-8 sm:p-12 lg:p-16">
         <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/30 to-transparent" />
         <div className="relative">
           <Label tone="dark">Margin</Label>
@@ -17,7 +17,7 @@ export function Closing() {
               Keep every comment connected to the work. Give your team and clients a clearer way to review, discuss and
               resolve feedback.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <ActionLink href="/v2/early-access" tone="light">
                 Get early access
               </ActionLink>

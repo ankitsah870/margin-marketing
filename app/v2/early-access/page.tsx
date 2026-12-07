@@ -17,13 +17,13 @@ export default function V2EarlyAccess() {
       <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <Label>Early access</Label>
-          <Display as="h1" id="ea-title" lead="Join the" rest="Founding 100." className="hero-words mt-5 max-w-[9ch]" />
+          <Display as="h1" id="ea-title" lead="Join the" rest="Founding 100." className="hero-words mt-6 max-w-[9ch]" />
           <p className="hero-rise mt-8 max-w-md text-[1.125rem] text-ink-soft [--d:500ms]">{offer.who}</p>
           <OfferList className="hero-rise mt-12 max-w-md [--d:650ms]" />
         </div>
 
         {/* The form sits on the soft blue artwork so the page's one action is unmistakable. */}
-        <Abstract art="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="hero-rise flex items-center p-3 [--d:300ms] sm:p-6 lg:min-h-[36rem] lg:self-start">
+        <Abstract art="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="hero-rise flex items-center p-4 [--d:300ms] sm:p-6 lg:min-h-[36rem] lg:self-start">
           <div className="relative w-full rounded-3xl bg-white/90 p-6 backdrop-blur sm:p-8">
             <h2 className="text-[1.75rem] font-medium leading-tight tracking-[-0.03em] text-ink">Save your spot</h2>
             <div className="mt-6">

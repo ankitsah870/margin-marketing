@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function V2Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${serif.variable} min-h-dvh bg-[#fafafa] text-[#111111]`}>
+    <div className={`v2 ${serif.variable} min-h-dvh bg-[#fafafa] text-[#111111]`}>
       <V2Nav />
       <main id="main">{children}</main>
       <V2Footer />

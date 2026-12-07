@@ -37,7 +37,7 @@ export const shots = {
 /** Page band with generous vertical rhythm; reveals on scroll like the main site. */
 export function Band({ children, id, labelledBy, className = "" }: { children: ReactNode; id?: string; labelledBy?: string; className?: string }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`mx-auto max-w-[90rem] scroll-mt-6 px-5 py-16 sm:px-10 sm:py-24 lg:px-16 lg:py-28 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`mx-auto max-w-[90rem] scroll-mt-6 px-6 py-16 sm:px-10 sm:py-24 lg:px-16 lg:py-28 ${className}`}>
       <Reveal>{children}</Reveal>
     </section>
   );
@@ -46,7 +46,7 @@ export function Band({ children, id, labelledBy, className = "" }: { children: R
 /** Section eyebrow: a small blue pin and an uppercase caption (not a pill, so it never reads as a button). */
 export function Label({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
   return (
-    <p className={`flex items-center gap-2.5 text-[0.75rem] font-medium uppercase tracking-[0.14em] ${tone === "dark" ? "text-white/70" : "text-ink-faint"}`}>
+    <p className={`flex items-center gap-2 text-[0.75rem] font-medium uppercase tracking-[0.14em] ${tone === "dark" ? "text-white/70" : "text-ink-faint"}`}>
       <span aria-hidden className="size-2 shrink-0 rounded-[50%_50%_50%_0] bg-electric" />
       {children}
     </p>
@@ -97,7 +97,7 @@ export function SecondaryLink({ href, children, tone = "light" }: { href: string
   return (
     <Link
       href={href}
-      className={`inline-flex items-center rounded-full border px-5 py-3 text-[0.9375rem] font-medium transition-[background-color,transform] active:scale-[0.97] ${tone === "dark" ? "border-white/45 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-ink/[0.04]"}`}
+      className={`inline-flex items-center h-12 rounded-full border px-6 text-[0.9375rem] font-medium transition-[background-color,transform] active:scale-[0.97] ${tone === "dark" ? "border-white/45 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-ink/[0.04]"}`}
     >
       {children}
     </Link>

@@ -15,14 +15,14 @@ export default function V2Product() {
     <>
       <Band labelledBy="product-title" className="!pb-12 !pt-14 sm:!pt-20">
         <Label>Product</Label>
-        <Display as="h1" id="product-title" lead="One workspace" rest="for every review." className="hero-words mt-5 max-w-[11ch]" />
+        <Display as="h1" id="product-title" lead="One workspace" rest="for every review." className="hero-words mt-6 max-w-[11ch]" />
         <p className="hero-rise mt-8 max-w-lg text-[1.125rem] text-ink-soft [--d:500ms]">
           Websites, web apps, mobile screens, images and PDFs are all reviewed the same way: pin the spot, talk it
           through, close it.
         </p>
       </Band>
 
-      <div className="px-3 sm:px-5">
+      <div className="px-4 sm:px-6">
         <Abstract art="curves" sizes="100vw" priority className="aspect-[16/9] sm:aspect-[21/8]" />
       </div>
 
@@ -54,7 +54,7 @@ export default function V2Product() {
                   {t.points.map((p) => (
                     <li key={p.title}>
                       <h4 className={type.small}>{p.title}</h4>
-                      <p className="mt-1.5 text-[0.9375rem] text-ink-soft">{p.body}</p>
+                      <p className="mt-2 text-[0.9375rem] text-ink-soft">{p.body}</p>
                     </li>
                   ))}
                 </ul>
@@ -66,12 +66,12 @@ export default function V2Product() {
 
       <Band id="how-it-works" labelledBy="how-title" className="scroll-mt-8 !pt-0">
         <Label>How it works</Label>
-        <Display id="how-title" lead="How a review runs," rest="start to finish." className="mt-5 max-w-[13ch]" />
+        <Display id="how-title" lead="How a review runs," rest="start to finish." className="mt-6 max-w-[13ch]" />
         <ol className="stagger mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {workflow.map((s, i) => (
             <li key={s.title} className="border-t border-ink/15 pt-6">
               <span className="tnum font-display text-[1.5rem] italic text-mute">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className={`mt-5 ${type.title}`}>{s.title}</h3>
+              <h3 className={`mt-6 ${type.title}`}>{s.title}</h3>
               <p className="mt-2 max-w-xs text-base text-ink-soft">{s.body}</p>
             </li>
           ))}

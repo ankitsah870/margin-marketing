@@ -15,7 +15,7 @@ export default function V2UseCases() {
     <>
       <Band labelledBy="cases-title" className="!pb-8 !pt-14 sm:!pt-20">
         <Label>Use cases</Label>
-        <Display as="h1" id="cases-title" lead="Made for people" rest="who share work." className="hero-words mt-5 max-w-[11ch]" />
+        <Display as="h1" id="cases-title" lead="Made for people" rest="who share work." className="hero-words mt-6 max-w-[11ch]" />
         <p className="hero-rise mt-8 max-w-lg text-[1.125rem] text-ink-soft [--d:500ms]">
           Whoever you show work to, Margin gives them one clear place to say what should change.
         </p>
@@ -48,9 +48,9 @@ export default function V2UseCases() {
                 </h3>
                 <p className="mt-4 max-w-sm text-[1.0625rem] text-ink-soft">{a.summary}</p>
               </div>
-              <ul className="stagger space-y-5 md:col-start-2 lg:col-start-auto">
+              <ul className="stagger space-y-6 md:col-start-2 lg:col-start-auto">
                 {a.helps.map((h) => (
-                  <li key={h.title} className="border-l border-ink/15 pl-5">
+                  <li key={h.title} className="border-l border-ink/15 pl-6">
                     <h4 className={type.small}>{h.title}</h4>
                     <p className="mt-1 text-[0.9375rem] text-ink-soft">{h.body}</p>
                   </li>

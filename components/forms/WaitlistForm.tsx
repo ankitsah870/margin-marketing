@@ -75,9 +75,9 @@ export function WaitlistForm({
     return (
       <div
         role="status"
-        className={`flex max-w-md items-start gap-3 ${align === "center" ? "mx-auto text-left" : ""}`}
+        className={`flex max-w-md items-start gap-3 in-[.v2]:gap-4 ${align === "center" ? "mx-auto text-left" : ""}`}
       >
-        <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-[50%_50%_50%_0] bg-done text-white">
+        <span className="mt-0.5 grid size-7 in-[.v2]:mt-1 in-[.v2]:size-8 shrink-0 place-items-center rounded-[50%_50%_50%_0] bg-done text-white">
           <CheckIcon size={15} />
         </span>
         <p className={dark ? "text-paper" : "text-ink"}>
@@ -109,7 +109,7 @@ export function WaitlistForm({
       >
         Work email
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row in-[.v2]:sm:flex-col">
         <input
           ref={inputRef}
           id={`${id}-email`}
@@ -121,7 +121,7 @@ export function WaitlistForm({
           aria-invalid={hasError || undefined}
           aria-describedby={hasError ? errorId : undefined}
           className={[
-            `h-12 w-full min-w-0 shrink-0 sm:w-auto sm:flex-1 rounded-full border px-5 text-base text-ink placeholder:text-ink-faint ${dark || onCard ? "bg-white" : "bg-card"}`,
+            `h-12 w-full min-w-0 shrink-0 sm:w-auto sm:flex-1 in-[.v2]:sm:w-full in-[.v2]:sm:flex-none rounded-full border px-5 in-[.v2]:px-6 text-base text-ink placeholder:text-ink-faint ${dark || onCard ? "bg-white" : "bg-card"}`,
             "focus:border-pin focus:outline-none focus-visible:outline-2 focus-visible:outline-pin",
             hasError ? "border-[#b42318]" : "border-transparent",
           ].join(" ")}

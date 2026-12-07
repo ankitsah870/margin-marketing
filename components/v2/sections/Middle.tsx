@@ -22,7 +22,7 @@ export function HowItWorks() {
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
           <Label>How it works</Label>
-          <Display id="how-title" lead="From first comment" rest="to final approval." stack className="mt-5" />
+          <Display id="how-title" lead="From first comment" rest="to final approval." stack className="mt-6" />
         </div>
         <p className="max-w-sm text-[1.0625rem] text-ink-soft lg:justify-self-end">
           Three steps, whether the work is a website, an app screen, an image or a PDF.
@@ -34,7 +34,7 @@ export function HowItWorks() {
           <li key={s.title} className="flex flex-col bg-white p-8 sm:p-10">
             {/* Status in the top-right corner; title and text rest on the bottom, with open space between. */}
             <p className="self-end">
-              <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1.5 text-xs font-medium text-ink-soft">
+              <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-xs font-medium text-ink-soft">
                 <span aria-hidden className={`size-2 rounded-full ${dot[s.status]}`} />
                 <span className="sr-only">Status after this step: </span>
                 {s.status}
@@ -42,7 +42,7 @@ export function HowItWorks() {
             </p>
             <div className="mt-auto pt-20">
               <h3 className={type.rowTitle}>{s.title}</h3>
-              <p className="mt-3 max-w-[19rem] text-pretty text-base text-ink-soft">{s.body}</p>
+              <p className="mt-4 max-w-[19rem] text-pretty text-base text-ink-soft">{s.body}</p>
             </div>
           </li>
         ))}
@@ -60,7 +60,7 @@ export function Collaboration() {
         intro={
           <>
             <Label>Better together</Label>
-            <Display id="collab-title" lead="One conversation for your team." rest="The right view for your client." stack className="mt-5" />
+            <Display id="collab-title" lead="One conversation for your team." rest="The right view for your client." stack className="mt-6" />
             <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Your team talks privately. Your client sees only what you share.</p>
           </>
         }
@@ -95,33 +95,33 @@ export function ReviewBoardDemo() {
         </p>
       </div>
 
-      <figure aria-label="Example Review Board with four status columns" className="grow-in mt-14 rounded-[28px] bg-[#f2f2f2] p-3 sm:p-5">
+      <figure aria-label="Example Review Board with four status columns" className="grow-in mt-14 rounded-[28px] bg-[#f2f2f2] p-4 sm:p-6">
         <div aria-hidden className="flex flex-wrap items-center gap-2 px-1 pb-4 text-xs">
           <span className="flex min-w-48 flex-1 items-center rounded-full bg-white px-4 py-2 text-ink-faint ring-1 ring-black/5 sm:max-w-xs">
             Search comments
           </span>
           {["All projects", "All sources", "Any status"].map((f) => (
-            <span key={f} className="rounded-full bg-white px-3 py-2 text-ink-soft ring-1 ring-black/5">{f} ▾</span>
+            <span key={f} className="rounded-full bg-white px-4 py-2 text-ink-soft ring-1 ring-black/5">{f} ▾</span>
           ))}
         </div>
         {/* Horizontal on every screen: columns scroll sideways on phones, like the real board. */}
-        <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
+        <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2">
           {columns.map((col) => {
             const inCol = cards.filter((c) => c.status === col);
             return (
-              <section key={col} aria-label={col} className="w-64 shrink-0 snap-start rounded-2xl bg-white/60 p-3 lg:w-auto lg:flex-1">
+              <section key={col} aria-label={col} className="w-64 shrink-0 snap-start rounded-2xl bg-white/60 p-2 lg:w-auto lg:flex-1">
                 <p className="flex items-center justify-between px-1 text-sm font-medium text-ink">
                   {col} <span className="tnum text-ink-faint">{inCol.length}</span>
                 </p>
-                <ul className="stagger mt-3 space-y-2">
+                <ul className="stagger mt-4 space-y-2">
                   {inCol.map((c) => (
-                    <li key={c.n} className={`${tile} p-3.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(17,17,17,0.25)]`}>
-                      <p className="flex items-start gap-2.5 text-sm text-ink">
+                    <li key={c.n} className={`${tile} p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_10px_24px_-12px_rgba(17,17,17,0.25)]`}>
+                      <p className="flex items-start gap-2 text-sm text-ink">
                         <PinMark n={c.n} tone={col === "Done" ? "done" : "shared"} size="sm" className="mt-px" />
                         {c.title}
                       </p>
                       <p className="mt-2 text-xs text-ink-faint">{c.source}</p>
-                      <p className="mt-3 flex items-center justify-between gap-2 text-xs text-ink-soft">
+                      <p className="mt-4 flex items-center justify-between gap-2 text-xs text-ink-soft">
                         <span className="inline-flex items-center gap-1">
                           {col === "Done" && <CheckIcon size={11} />} {c.activity}
                         </span>

@@ -105,12 +105,12 @@ export function ActionLink({
   const fill = tone === "dark" ? "bg-ink text-white group-hover:bg-black" : "bg-white text-ink";
   return (
     <Link href={href} className="group inline-flex items-center gap-1 rounded-full transition-transform active:scale-[0.97]">
-      <span className={`rounded-full px-5 py-3 text-[0.9375rem] font-medium transition-colors ${fill}`}>
+      <span className={`rounded-full px-5 py-3 in-[.v2]:flex in-[.v2]:h-12 in-[.v2]:items-center in-[.v2]:px-6 in-[.v2]:py-0 text-[0.9375rem] font-medium transition-colors ${fill}`}>
         {children}
       </span>
       <span
         aria-hidden
-        className={`grid size-11 place-items-center rounded-full transition-transform group-hover:rotate-45 ${fill}`}
+        className={`grid size-11 in-[.v2]:size-12 place-items-center rounded-full transition-transform group-hover:rotate-45 ${fill}`}
       >
         <ArrowUpRightIcon size={16} />
       </span>

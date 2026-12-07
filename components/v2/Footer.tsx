@@ -24,7 +24,7 @@ const columns = [
 
 export function V2Footer() {
   return (
-    <footer className="mx-auto max-w-[90rem] px-5 pb-8 pt-20 sm:px-10 lg:px-16">
+    <footer className="mx-auto max-w-[90rem] px-6 pb-8 pt-20 sm:px-10 lg:px-16">
       <div className="grid gap-10 border-t border-rule pt-10 sm:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <p className="max-w-xs text-[0.9375rem] text-ink-soft">
           Margin is a visual feedback platform for reviewing websites, web apps, mobile apps, images and PDFs.
@@ -32,7 +32,7 @@ export function V2Footer() {
         {columns.map((c) => (
           <nav key={c.title} aria-label={`${c.title} links`}>
             <p className="text-sm text-ink-faint">{c.title}</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-2">
               {c.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink">

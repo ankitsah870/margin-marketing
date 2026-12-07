@@ -21,10 +21,10 @@ function InternalReply({ hidden }: { hidden: boolean }) {
   return (
     <li
       aria-hidden={hidden}
-      className={`-ml-3 grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.2,0.75,0.15,1)] ${hidden ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}
+      className={`-ml-4 grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.2,0.75,0.15,1)] ${hidden ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className="mb-3 rounded-r-lg border-l-2 border-note bg-note-soft py-2 pl-3 pr-2">
+        <div className="mb-4 rounded-r-lg border-l-2 border-note bg-note-soft py-2 pl-4 pr-2">
           <span className="flex items-center gap-2">
             <ReplyIcon size={13} className="text-ink-faint" />
             <Byline person={lee} />
@@ -44,21 +44,21 @@ function ReviewWindow({ view }: { view: View }) {
   const client = view === "client";
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-28px_rgba(17,17,17,0.3)] ring-1 ring-black/5">
-      <div className="flex items-center justify-between gap-3 border-b border-rule px-4 py-3">
+      <div className="flex items-center justify-between gap-4 border-b border-rule px-4 py-2">
         <span className="flex min-w-0 items-center gap-2 text-xs text-ink-soft">
-          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#4ade80]" />
+          <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#4ade80]" />
           <span className="truncate">Pricing page · Growth plan</span>
         </span>
         <StatusChip status="In progress" />
       </div>
 
       <article className="flex-1 p-4">
-        <header className="flex items-center gap-2.5">
+        <header className="flex items-center gap-2">
           <PinMark n={5} size="sm" />
           <Byline person={dana} />
         </header>
         <p className="mt-2 text-base text-ink">Make the Growth plan the one that stands out.</p>
-        <ul className="mt-3 border-l-2 border-line-soft pl-3">
+        <ul className="mt-4 border-l-2 border-line-soft pl-4">
           <InternalReply hidden={client} />
           <li>
             <span className="flex items-center gap-2">
@@ -70,11 +70,11 @@ function ReviewWindow({ view }: { view: View }) {
         </ul>
       </article>
 
-      <div className="border-t border-rule p-3">
-        <p className="flex items-center justify-between gap-3 rounded-full bg-[#f4f4f4] px-4 py-2.5 text-sm text-ink-faint">
+      <div className="border-t border-rule p-4">
+        <p className="flex items-center justify-between gap-4 rounded-full h-10 bg-[#f4f4f4] px-4 text-sm text-ink-faint">
           <span className="truncate">{client ? "Reply to the team" : "Reply or add a note"}</span>
           {!client && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full bg-note-soft px-2 py-0.5 text-xs font-medium text-ink">
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-note-soft px-2 py-1 text-xs font-medium text-ink">
               <LockIcon size={11} /> Internal
             </span>
           )}
@@ -116,9 +116,9 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-20">
       {/* Top-aligned: pt centres the label on the switch row, so both columns start on one line. */}
-      <div className="lg:pt-3">{intro}</div>
+      <div className="lg:pt-4">{intro}</div>
       <div ref={ref} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-        <fieldset className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <fieldset className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <legend className="sr-only">See the thread as</legend>
           <div className="relative grid grid-cols-2 overflow-hidden rounded-full bg-white p-1 shadow-[0_6px_16px_-10px_rgba(17,17,17,0.35)] ring-1 ring-black/5">
             {motion && (
@@ -139,7 +139,7 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
             {(["team", "client"] as const).map((v) => (
               <label
                 key={v}
-                className={`relative cursor-pointer rounded-full px-5 py-2 text-center text-sm font-medium transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-electric ${view === v ? "text-white" : "text-ink-soft hover:text-ink"}`}
+                className={`relative cursor-pointer rounded-full px-6 py-2 text-center text-sm font-medium transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-electric ${view === v ? "text-white" : "text-ink-soft hover:text-ink"}`}
               >
                 <input type="radio" name="collab-view" value={v} checked={view === v} onChange={() => show(v)} className="sr-only" />
                 {v === "team" ? "Your team" : "Your client"}
@@ -151,7 +151,7 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
             {view === "team" ? "Sees everything, internal note included." : "Sees only the shared replies."}
           </p>
         </fieldset>
-        <div className="rounded-2xl bg-[#f2f2f2] p-5 sm:p-8">
+        <div className="rounded-2xl bg-[#f2f2f2] p-6 sm:p-8">
           <ReviewWindow view={view} />
         </div>
       </div>

@@ -20,7 +20,7 @@ export function WhoItsFor() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Label>Who it’s for</Label>
-          <Display id="who-title" lead="Built for people" rest="who care about the details." className="mt-5 max-w-[20ch]" />
+          <Display id="who-title" lead="Built for people" rest="who care about the details." className="mt-6 max-w-[20ch]" />
         </div>
         <SecondaryLink href="/v2/use-cases">All use cases</SecondaryLink>
       </div>
@@ -33,11 +33,11 @@ export function WhoItsFor() {
                 sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
                 className={`!rounded-2xl ${i % 2 ? "aspect-[4/5]" : "aspect-[4/4.4]"}`}
               />
-              <h3 className={`mt-5 flex items-baseline justify-between gap-3 ${type.title}`}>
+              <h3 className={`mt-6 flex items-baseline justify-between gap-4 ${type.title}`}>
                 {a.name}
                 <ArrowUpRightIcon size={16} aria-hidden className="text-ink-faint transition-transform duration-300 group-hover:rotate-45 group-hover:text-electric" />
               </h3>
-              <p className="mt-3 text-[0.9375rem] text-ink-soft">{a.body}</p>
+              <p className="mt-4 text-[0.9375rem] text-ink-soft">{a.body}</p>
             </Link>
           </li>
         ))}
@@ -62,7 +62,7 @@ export function Trust() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <Label>Built around context and control</Label>
-          <Display id="trust-title" lead="Your feedback stays" rest="where it belongs." className="mt-5 max-w-[14ch]" />
+          <Display id="trust-title" lead="Your feedback stays" rest="where it belongs." className="mt-6 max-w-[14ch]" />
           <p className="mt-8">
             <SecondaryLink href="/privacy">Read the privacy policy</SecondaryLink>
           </p>
@@ -75,7 +75,7 @@ export function Trust() {
                   {i === 0 && <LockIcon size={14} className="text-ink-faint" />}
                   {p.title}
                 </h3>
-                <p className="mt-1.5 max-w-md text-[0.9375rem] text-ink-soft">{p.body}</p>
+                <p className="mt-2 max-w-md text-[0.9375rem] text-ink-soft">{p.body}</p>
               </div>
               <span className="tnum text-sm text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
             </li>
@@ -98,22 +98,22 @@ const startSteps = [
 export function GetStarted() {
   return (
     <Band id="get-started" labelledBy="start-title">
-      <Abstract art="deep" sizes="100vw" className="grid gap-10 p-5 sm:p-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:p-14">
+      <Abstract art="deep" sizes="100vw" className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:p-14">
         <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
         <div className="relative">
           <Label tone="dark">Get started</Label>
-          <Display id="start-title" tone="dark" lead="Your next review" rest="starts with a project." className="mt-5 max-w-[14ch]" />
+          <Display id="start-title" tone="dark" lead="Your next review" rest="starts with a project." className="mt-6 max-w-[14ch]" />
           <div className="mt-10">
             <ActionLink href="/v2/early-access" tone="light">Get early access</ActionLink>
           </div>
         </div>
         <ol className="stagger relative divide-y divide-rule rounded-3xl bg-white/90 px-6 backdrop-blur sm:px-8">
           {startSteps.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-3 py-6">
-              <span className="tnum pt-0.5 text-sm font-medium text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
+            <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-4 py-6">
+              <span className="tnum pt-1 text-sm font-medium text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className={type.title}>{s.title}</h3>
-                <p className="mt-1.5 text-[0.9375rem] text-ink-soft">{s.body}</p>
+                <p className="mt-2 text-[0.9375rem] text-ink-soft">{s.body}</p>
               </div>
             </li>
           ))}
@@ -187,7 +187,7 @@ export function Faq() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <Label>Questions</Label>
-          <Display id="faq-title" lead="Good to know" rest="before your next review." className="mt-5 max-w-[11ch]" />
+          <Display id="faq-title" lead="Good to know" rest="before your next review." className="mt-6 max-w-[11ch]" />
         </div>
         {/* Native <details>: keyboard accessible, and every answer is in the HTML for search engines. */}
         <div className="stagger border-b border-rule">
@@ -197,10 +197,10 @@ export function Faq() {
                 <h3 className={type.title}>{f.q}</h3>
                 <ChevronDownIcon size={18} aria-hidden className="shrink-0 text-ink-faint transition-transform duration-300 group-open:rotate-180" />
               </summary>
-              <div className="-mt-1 max-w-2xl pb-7 text-base text-ink-soft">
+              <div className="-mt-1 max-w-2xl pb-8 text-base text-ink-soft">
                 <p>{f.a}</p>
                 {f.link && (
-                  <p className="mt-5">
+                  <p className="mt-6">
                     <SecondaryLink href={f.link.href}>{f.link.label}</SecondaryLink>
                   </p>
                 )}
