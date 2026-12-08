@@ -119,7 +119,7 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
       {/* Top-aligned: pt centres the label on the switch row, so both columns start on one line. */}
       <div className="lg:pt-4">{intro}</div>
       <div ref={ref} onPointerEnter={(e) => setHovered(e.pointerType === "mouse")} onPointerLeave={() => setHovered(false)}>
-        <fieldset className="mb-4 flex flex-wrap items-end justify-between gap-4">
+        <fieldset className="mb-4 flex flex-wrap items-center justify-between gap-4">
           <legend className="sr-only">See the thread as</legend>
           <div className="relative grid grid-cols-2 overflow-hidden rounded-full bg-white p-1 shadow-[0_6px_16px_-10px_rgba(17,17,17,0.35)] ring-1 ring-black/5">
             {motion && (
@@ -152,9 +152,7 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
             {view === "team" ? "Sees everything, internal note included." : "Sees only the shared replies."}
           </p>
         </fieldset>
-        <div className="rounded-2xl bg-[#f2f2f2] p-6 sm:p-8">
-          <ReviewWindow view={view} />
-        </div>
+        <ReviewWindow view={view} />
       </div>
     </div>
   );

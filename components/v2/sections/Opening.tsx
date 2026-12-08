@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
-import { ArrowUpRightIcon, BoardIcon, CheckIcon, ChromeIcon, LockIcon, ReplyIcon, PinIcon } from "../../icons";
+import type { CSSProperties } from "react";
+import { ArrowUpRightIcon } from "../../icons";
 import { PinMark } from "../../pins/Pin";
 import { ScrubText } from "../../ScrubText";
 import { ActionLink, maskWords } from "../../ui";
 import { Abstract, Band, Display, Label, SecondaryLink, art, type } from "../kit";
+import { FeatureSteps } from "./FeatureSteps";
 
 /** Floating UI used in demos: white, thin ring, soft shadow. */
 export const tile = "rounded-xl bg-white shadow-[0_10px_30px_-14px_rgba(17,17,17,0.3)] ring-1 ring-black/5";
@@ -204,40 +205,26 @@ export function ReviewTypes() {
 
 /* ---------- 05 Features ---------- */
 
-const features: { title: string; body: string; icon: ReactNode }[] = [
-  { title: "Pinned comments", body: "Click the exact spot. A numbered pin keeps the note there.", icon: <PinIcon size={17} /> },
-  { title: "One thread per pin", body: "Replies stay with the spot they are about.", icon: <ReplyIcon size={17} /> },
-  { title: "Internal notes", body: "Your team talks privately. The client never sees it.", icon: <LockIcon size={16} /> },
-  { title: "Review Board", body: "Every comment moves from To do to Done.", icon: <BoardIcon size={17} /> },
-  { title: "Chrome extension", body: "Review live websites from your browser.", icon: <ChromeIcon size={17} /> },
-  { title: "Activity history", body: "See what changed, who did it and when.", icon: <CheckIcon size={17} /> },
+const features = [
+  { title: "Pinned comments", body: "Click the exact spot. A numbered pin keeps the note there." },
+  { title: "One thread per pin", body: "Replies stay with the spot they are about." },
+  { title: "Internal notes", body: "Your team talks privately. The client never sees it." },
+  { title: "Review Board", body: "Every comment moves from To do to Done." },
+  { title: "Chrome extension", body: "Review live websites from your browser." },
+  { title: "Activity history", body: "See what changed, who did it and when." },
 ];
 
-/** Minimal: a hairline grid of six features, no cards or demo widgets. */
+/** Six features as rising steps. */
 export function Features() {
   return (
     <Band id="features" labelledBy="features-title">
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <div>
-          <Label>Features</Label>
-          <Display id="features-title" lead="Everything a review needs." rest="Nothing it doesn’t." stack className="mt-6" />
-        </div>
-        <div className="lg:justify-self-end">
-          <SecondaryLink href="/v2#how-it-works">See how a review runs</SecondaryLink>
-        </div>
+      <Label>Features</Label>
+      <Display id="features-title" lead="Everything a review needs." rest="Nothing it doesn’t." stack className="mt-6" />
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <ActionLink href="/v2/early-access">Get early access</ActionLink>
+        <SecondaryLink href="/v2/product">See the product</SecondaryLink>
       </div>
-      {/* gap-px over a rule-coloured background draws the hairlines between cells. */}
-      <ul className="stagger mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((f) => (
-          <li key={f.title} className="bg-[#fafafa] p-8 sm:p-10">
-            <span aria-hidden className="grid size-12 place-items-center rounded-full bg-blue-soft text-electric">
-              {f.icon}
-            </span>
-            <h3 className={`mt-6 ${type.title}`}>{f.title}</h3>
-            <p className="mt-2 max-w-xs text-[0.9375rem] text-ink-soft">{f.body}</p>
-          </li>
-        ))}
-      </ul>
+      <FeatureSteps features={features} />
     </Band>
   );
 }
