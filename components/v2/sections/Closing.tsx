@@ -59,7 +59,7 @@ const principles = [
 export function Trust() {
   return (
     <Band id="trust" labelledBy="trust-title">
-      {/* The label has its own row, so the heading's capitals and the list's top line start level. */}
+      {/* The label has its own row, so the heading's capitals and the first principle's start level. */}
       <div className="grid lg:grid-cols-[1fr_1.1fr] lg:gap-x-20">
         <div className="lg:col-span-2">
           <Label>Built around context and control</Label>
@@ -70,17 +70,17 @@ export function Trust() {
             <SecondaryLink href="/privacy">Read the privacy policy</SecondaryLink>
           </p>
         </div>
-        <ol className="mt-12 self-start border-b border-rule lg:mt-8">
+        <ol className="mt-12 self-start lg:mt-8">
           {principles.map((p, i) => (
-            <li key={p.title} className="grid grid-cols-[1fr_auto] gap-6 border-t border-rule py-6">
+            <li key={p.title} className="grid grid-cols-[1fr_auto] gap-6 border-t border-rule py-6 first:border-t-0 first:pt-0 last:pb-0">
               <div>
                 <h3 className={`flex items-center gap-2 ${type.title}`}>
                   {i === 0 && <LockIcon size={14} className="text-ink-faint" />}
-                  {p.title}
+                  <span className="[text-box:trim-both_cap_alphabetic]">{p.title}</span>
                 </h3>
-                <p className="mt-2 max-w-md text-[0.9375rem] text-ink-soft">{p.body}</p>
+                <p className="mt-4 max-w-md text-[0.9375rem] text-ink-soft">{p.body}</p>
               </div>
-              <span className="tnum text-sm text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
+              <span className="tnum text-sm text-ink-faint [text-box:trim-both_cap_alphabetic]">{String(i + 1).padStart(2, "0")}</span>
             </li>
           ))}
         </ol>
@@ -187,20 +187,23 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
 export function Faq() {
   return (
     <Band id="faq" labelledBy="faq-title">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-        <div>
+      {/* Same as Trust: the heading's capitals and the first question's start level. */}
+      <div className="grid lg:grid-cols-[1fr_1.6fr] lg:gap-x-12">
+        <div className="lg:col-span-2">
           <Label>Questions</Label>
-          <Display id="faq-title" lead="Good to know" rest="before your next review." className="mt-6 max-w-[11ch]" />
+        </div>
+        <div className="mt-8">
+          <Display id="faq-title" lead="Good to know" rest="before your next review." className="max-w-[11ch] [text-box:trim-start_cap_alphabetic]" />
         </div>
         {/* Native <details>: keyboard accessible, and every answer is in the HTML for search engines. */}
-        <div className="stagger border-b border-rule">
+        <div className="stagger mt-12 self-start lg:mt-8">
           {faqs.map((f) => (
-            <details key={f.q} className="group border-t border-rule">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
-                <h3 className={type.title}>{f.q}</h3>
-                <ChevronDownIcon size={18} aria-hidden className="shrink-0 text-ink-faint transition-transform duration-300 group-open:rotate-180" />
+            <details key={f.q} className="group border-t border-rule first:border-t-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-8 group-first:pt-0 [&::-webkit-details-marker]:hidden">
+                <h3 className={`${type.title} [text-box:trim-both_cap_alphabetic]`}>{f.q}</h3>
+                <ChevronDownIcon size={18} aria-hidden className="-my-1 shrink-0 text-ink-faint transition-transform duration-300 group-open:rotate-180" />
               </summary>
-              <div className="-mt-1 max-w-2xl pb-8 text-base text-ink-soft">
+              <div className="-mt-2 max-w-2xl pb-8 text-base text-ink-soft">
                 <p>{f.a}</p>
                 {f.link && (
                   <p className="mt-6">
