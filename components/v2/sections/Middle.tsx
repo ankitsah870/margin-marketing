@@ -1,9 +1,7 @@
-import { CheckIcon } from "../../icons";
-import { PinMark } from "../../pins/Pin";
-import { StatusChip, type Status } from "../../pins/StatusChip";
+import type { Status } from "../../pins/StatusChip";
 import { Band, Display, Label, type } from "../kit";
 import { CollabSwitch } from "./Collaboration";
-import { tile } from "./Opening";
+import { BoardDemo } from "./BoardDemo";
 
 /* ---------- 06 How it works ---------- */
 
@@ -60,7 +58,7 @@ export function Collaboration() {
         intro={
           <>
             <Label>Better together</Label>
-            <Display id="collab-title" lead="One conversation for your team." rest="The right view for your client." stack className="mt-6" />
+            <Display id="collab-title" lead="One conversation for your team." rest="The right view for your client." className="mt-6" />
             <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Your team talks privately. Your client sees only what you share.</p>
           </>
         }
@@ -70,18 +68,6 @@ export function Collaboration() {
 }
 
 /* ---------- 08 Review Board ---------- */
-
-type Card = { n: number; title: string; source: string; activity: string; status: Status };
-const cards: Card[] = [
-  { n: 11, title: "Hero image crops the product on mobile", source: "Northwind site · Website", activity: "Today", status: "To do" },
-  { n: 14, title: "Swap paragraph 2 and the quote", source: "Annual report · PDF", activity: "Yesterday", status: "To do" },
-  { n: 12, title: "Continue is hard to tap on small screens", source: "Ledger app · Mobile app", activity: "2 replies", status: "In progress" },
-  { n: 5, title: "Make the Growth plan stand out", source: "Northwind site · Website", activity: "1 internal note", status: "In progress" },
-  { n: 17, title: "Revenue chart should start at zero", source: "Ledger dashboard · Web app", activity: "Waiting on Dana", status: "In review" },
-  { n: 16, title: "Logo sits too close to the edge", source: "Spring campaign · Image", activity: "Closed Wed", status: "Done" },
-  { n: 9, title: "Fix the footer link colour", source: "Northwind site · Website", activity: "Closed Tue", status: "Done" },
-];
-const columns: Status[] = ["To do", "In progress", "In review", "Done"];
 
 export function ReviewBoardDemo() {
   return (
@@ -94,47 +80,7 @@ export function ReviewBoardDemo() {
           pending, what’s being reviewed and what’s already done.
         </p>
       </div>
-
-      <figure aria-label="Example Review Board with four status columns" className="grow-in mt-14 rounded-[28px] bg-[#f2f2f2] p-4 sm:p-6">
-        <div aria-hidden className="flex flex-wrap items-center gap-2 px-1 pb-4 text-xs">
-          <span className="flex min-w-48 flex-1 items-center rounded-full bg-white px-4 py-2 text-ink-faint ring-1 ring-black/5 sm:max-w-xs">
-            Search comments
-          </span>
-          {["All projects", "All sources", "Any status"].map((f) => (
-            <span key={f} className="rounded-full bg-white px-4 py-2 text-ink-soft ring-1 ring-black/5">{f} ▾</span>
-          ))}
-        </div>
-        {/* Horizontal on every screen: columns scroll sideways on phones, like the real board. */}
-        <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2">
-          {columns.map((col) => {
-            const inCol = cards.filter((c) => c.status === col);
-            return (
-              <section key={col} aria-label={col} className="w-64 shrink-0 snap-start rounded-2xl bg-white/60 p-2 lg:w-auto lg:flex-1">
-                <p className="flex items-center justify-between px-1 text-sm font-medium text-ink">
-                  {col} <span className="tnum text-ink-faint">{inCol.length}</span>
-                </p>
-                <ul className="stagger mt-4 space-y-2">
-                  {inCol.map((c) => (
-                    <li key={c.n} className={`${tile} p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_10px_24px_-12px_rgba(17,17,17,0.25)]`}>
-                      <p className="flex items-start gap-2 text-sm text-ink">
-                        <PinMark n={c.n} tone={col === "Done" ? "done" : "shared"} size="sm" className="mt-px" />
-                        {c.title}
-                      </p>
-                      <p className="mt-2 text-xs text-ink-faint">{c.source}</p>
-                      <p className="mt-4 flex items-center justify-between gap-2 text-xs text-ink-soft">
-                        <span className="inline-flex items-center gap-1">
-                          {col === "Done" && <CheckIcon size={11} />} {c.activity}
-                        </span>
-                        <StatusChip status={c.status} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      </figure>
+      <BoardDemo />
     </Band>
   );
 }

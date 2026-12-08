@@ -166,33 +166,28 @@ const types: { slug: string; name: string; body: string }[] = [
 export function ReviewTypes() {
   return (
     <Band id="review-types" labelledBy="types-title">
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <div>
-          <Label>What you can review</Label>
-          <Display id="types-title" lead="One way to review" rest="everything you make." className="mt-6 max-w-[18ch]" />
-        </div>
-        <p className="max-w-sm text-[1.0625rem] text-ink-soft lg:justify-self-end">
-          From live websites to individual design files, bring every visual review into one consistent workflow.
-        </p>
-      </div>
-      <ol className="stagger mt-14 border-b border-rule">
+      <Label>What you can review</Label>
+      <Display id="types-title" lead="One way to review" rest="everything you make." className="mt-6 max-w-[18ch]" />
+      <p className="mt-6 max-w-xl text-[1.0625rem] text-ink-soft">
+        From live websites to individual design files, bring every visual review into one consistent workflow.
+      </p>
+      {/* A title column just wide enough for the longest name keeps each description close to its title. No outer lines. */}
+      <ol className="stagger mt-20 lg:mt-32">
         {types.map((t, i) => (
-          <li key={t.slug} className="border-t border-rule">
-            <Link
-              href={`/v2/product#${t.slug}`}
-              className="group grid items-baseline gap-x-6 gap-y-2 py-8 sm:grid-cols-[4rem_1fr_1.4fr_auto] sm:py-10"
-            >
-              <span className="tnum text-sm text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <h3 className={`${type.rowTitle} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-focus-visible:translate-x-2`}>
-                  {t.name}
-                </h3>
-              </span>
-              <p className="max-w-md text-base text-ink-soft">{t.body}</p>
+          <li key={t.slug} className="border-t border-rule first:border-t-0 first:*:pt-0 last:*:pb-0">
+            {/* Same columns as the published version; cap-height trims put the number, title and description tops on one line. */}
+            <Link href={`/v2/product#${t.slug}`} className="group grid items-start gap-x-6 gap-y-4 py-10 sm:grid-cols-[4rem_1fr_1.4fr_auto]">
+              <span className="tnum text-sm text-ink-faint [text-box:trim-start_cap_alphabetic]">{String(i + 1).padStart(2, "0")}</span>
+              <h3
+                className={`${type.rowTitle} [text-box:trim-both_cap_alphabetic] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-focus-visible:translate-x-2`}
+              >
+                {t.name}
+              </h3>
+              <p className="max-w-md text-base text-ink-soft [text-box:trim-start_cap_alphabetic]">{t.body}</p>
               <ArrowUpRightIcon
                 size={18}
                 aria-hidden
-                className="hidden text-ink-faint transition-[transform,color] duration-300 group-hover:rotate-45 group-hover:text-electric sm:block"
+                className="hidden shrink-0 text-ink-faint transition-[transform,color] duration-300 group-hover:rotate-45 group-hover:text-electric sm:block"
               />
               <span className="sr-only">Read more about {t.name.toLowerCase()} reviews</span>
             </Link>

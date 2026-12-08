@@ -115,11 +115,11 @@ export function CollabSwitch({ intro }: { intro: ReactNode }) {
   const running = inView && !hovered;
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-20">
+    <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-20">
       {/* Top-aligned: pt centres the label on the switch row, so both columns start on one line. */}
       <div className="lg:pt-4">{intro}</div>
       <div ref={ref} onPointerEnter={(e) => setHovered(e.pointerType === "mouse")} onPointerLeave={() => setHovered(false)}>
-        <fieldset className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <fieldset className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <legend className="sr-only">See the thread as</legend>
           <div className="relative grid grid-cols-2 overflow-hidden rounded-full bg-white p-1 shadow-[0_6px_16px_-10px_rgba(17,17,17,0.35)] ring-1 ring-black/5">
             {motion && (
