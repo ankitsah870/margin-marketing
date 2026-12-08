@@ -59,15 +59,18 @@ const principles = [
 export function Trust() {
   return (
     <Band id="trust" labelledBy="trust-title">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-        <div>
+      {/* The label has its own row, so the heading's capitals and the list's top line start level. */}
+      <div className="grid lg:grid-cols-[1fr_1.1fr] lg:gap-x-20">
+        <div className="lg:col-span-2">
           <Label>Built around context and control</Label>
-          <Display id="trust-title" lead="Your feedback stays" rest="where it belongs." className="mt-6 max-w-[14ch]" />
+        </div>
+        <div className="mt-8">
+          <Display id="trust-title" lead="Your feedback stays" rest="where it belongs." className="max-w-[14ch] [text-box:trim-start_cap_alphabetic]" />
           <p className="mt-8">
             <SecondaryLink href="/privacy">Read the privacy policy</SecondaryLink>
           </p>
         </div>
-        <ol className="border-b border-rule">
+        <ol className="mt-12 self-start border-b border-rule lg:mt-8">
           {principles.map((p, i) => (
             <li key={p.title} className="grid grid-cols-[1fr_auto] gap-6 border-t border-rule py-6">
               <div>
