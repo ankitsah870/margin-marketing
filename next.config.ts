@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  // The second site moved to its own project; links to its old /v2 pages here go there.
+  async redirects() {
+    return [
+      { source: "/v2", destination: "https://marginreview.vercel.app/", permanent: true },
+      { source: "/v2/:path*", destination: "https://marginreview.vercel.app/:path*", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
